@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#65A30D" />
+  <meta name="description" content="IronPulse OS: Feature-Toggleable Modular Cloud Gym Operating System built on Firebase Auth & Cloud Firestore." />
+  <title>IronPulse OS: Cloud Gym Operating System</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Cpath d='M16 32h32M22 22v20M42 22v20M17 26v12M47 26v12' stroke='%2384CC16' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-[#F7F8FA] text-[#111827] antialiased selection:bg-orange-100 selection:text-orange-900">
+
+  <!-- =======================================================================
+       1. LUXURY FITNESS SPLIT AUTH GATEWAY (Zero-Scroll 100dvh)
+       ======================================================================= -->
+  <section id="auth-screen" class="auth-shell" aria-label="Sign in to IronPulse OS">
+    <div class="auth-split-frame">
+
+      <!-- Left Panel: Editorial Fitness Photography Showcase -->
+      <div class="auth-photo-panel">
+        <img
+          src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=85"
+          alt="Athlete training with dumbbells in gym"
+          class="auth-photo-img"
+          data-hide-on-error="true"
+          referrerpolicy="no-referrer"
+        />
+        <div class="auth-photo-overlay"></div>
+
+        <div class="auth-photo-top flex items-center justify-between">
+          <div class="auth-glass-brand">
+            <span class="w-2 h-2 rounded-full bg-[#84CC16]"></span>
+            <span class="text-xs font-extrabold tracking-tight text-white">IronPulse <span class="text-[#A3E635]">OS</span></span>
+          </div>
+          <span class="auth-glass-tag">Cloud Gym OS</span>
+        </div>
+
+        <div class="auth-photo-bottom">
+          <div class="auth-photo-metrics">
+            <span>4 RBAC Roles</span>
+            <span>9 Live Modules</span>
+            <span>45s Rotating QR</span>
+          </div>
+          <h2 class="text-[21px] font-extrabold text-white leading-[1.18] tracking-tight mt-2.5">
+            Elevate Your Fitness,<br />Elevate Your Life!
+          </h2>
+          <p class="text-[11px] text-gray-200/90 leading-relaxed mt-1.5 max-w-[290px]">
+            Make time for it. Just get it done. Nobody ever got in shape by thinking about it.
+          </p>
+          <div class="grid grid-cols-2 gap-2.5 mt-4">
+            <button type="button" data-sandbox-role="ADMIN" class="auth-hero-btn-lime">
+              Get Started
+            </button>
+            <button type="button" data-auth-tab="register" class="auth-hero-btn-outline">
+              Sign Up
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Ultra-Clean Minimalist White Sign-In Surface -->
+      <div class="auth-panel">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <button type="button" id="btn-auth-back" data-auth-tab="signin" class="auth-back-pill" title="Back to Sign In" aria-label="Back to Sign In">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+          </button>
+          <span id="auth-firebase-pill" class="status-chip status-chip--amber">Sandbox Ready</span>
+        </div>
+
+        <!-- Sign In Form -->
+        <form id="auth-signin-form" class="space-y-2.5" autocomplete="on">
+          <div class="mb-1">
+            <h1 class="text-[20px] font-extrabold tracking-tight text-gray-900">Sign In</h1>
+            <p class="text-[11px] text-gray-500">Welcome back, log in to your gym workspace</p>
+          </div>
+
+          <div>
+            <label class="auth-pill-label" for="signin-email">Email Address</label>
+            <div class="auth-input-wrap">
+              <svg class="auth-input-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <input id="signin-email" type="email" required class="auth-pill-input auth-pill-input--icon" placeholder="you@ironpulse.app" autocomplete="username" />
+            </div>
+          </div>
+
+          <div>
+            <label class="auth-pill-label" for="signin-password">Password</label>
+            <div class="auth-input-wrap">
+              <svg class="auth-input-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input id="signin-password" type="password" required class="auth-pill-input auth-pill-input--icon pr-11" placeholder="Enter your password" autocomplete="current-password" />
+              <button type="button" id="btn-toggle-pass" class="auth-eye-btn" aria-label="Toggle password visibility">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" data-auth-tab="reset" class="text-xs font-semibold text-[#65A30D] hover:underline bg-transparent border-0 p-0 cursor-pointer">
+              Forgot password?
+            </button>
+            <label class="inline-flex items-center gap-1.5 text-[11px] text-gray-500 cursor-pointer select-none">
+              <input id="fill-demo-password-cb" type="checkbox" class="rounded border-gray-300 text-lime-600 focus:ring-lime-500" />
+              Fill demo pass
+            </label>
+          </div>
+
+          <button type="submit" class="auth-lime-submit w-full">
+            <span>Sign In</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+
+          <!-- Compact Firebase Demo Email Quick-Fill Chips -->
+          <div class="flex flex-wrap items-center justify-center gap-1.5 pt-0.5" id="firebase-demo-chips">
+            <span class="text-[10px] font-semibold text-gray-400">Quick Fill:</span>
+            <button type="button" class="chip-btn" data-fill-role="ADMIN">Admin</button>
+            <button type="button" class="chip-btn" data-fill-role="RECEPTIONIST">Reception</button>
+            <button type="button" class="chip-btn" data-fill-role="TRAINER">Trainer</button>
+            <button type="button" class="chip-btn" data-fill-role="MEMBER">Member</button>
+          </div>
+        </form>
+
+        <!-- Member Self-Registration Form -->
+        <form id="auth-register-form" class="space-y-2.5 hidden" autocomplete="on">
+          <div class="mb-1">
+            <h1 class="text-[20px] font-extrabold tracking-tight text-gray-900">Create Account</h1>
+            <p class="text-[11px] text-gray-500">Register your IronPulse account (<code>PENDING_LINK</code>)</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="auth-pill-label" for="reg-name">Full Name</label>
+              <input id="reg-name" type="text" required class="auth-pill-input" placeholder="Rahul Sharma" />
+            </div>
+            <div>
+              <label class="auth-pill-label" for="reg-phone">Phone</label>
+              <input id="reg-phone" type="tel" class="auth-pill-input" placeholder="+91 98610 00000" />
+            </div>
+            <div>
+              <label class="auth-pill-label" for="reg-email">Email</label>
+              <input id="reg-email" type="email" required class="auth-pill-input" placeholder="rahul@example.in" />
+            </div>
+            <div>
+              <label class="auth-pill-label" for="reg-password">Password</label>
+              <input id="reg-password" type="password" required minlength="6" class="auth-pill-input" placeholder="Min 6 chars" />
+            </div>
+          </div>
+          <button type="submit" class="auth-lime-submit w-full mt-1">
+            <span>Create Member Account</span>
+          </button>
+        </form>
+
+        <!-- Password Reset Form -->
+        <form id="auth-reset-form" class="space-y-3 hidden">
+          <div class="mb-1">
+            <h1 class="text-[20px] font-extrabold tracking-tight text-gray-900">Reset Password</h1>
+            <p class="text-[11px] text-gray-500">We will email you a secure Firebase reset link</p>
+          </div>
+          <div>
+            <label class="auth-pill-label" for="reset-email">Registered Email</label>
+            <input id="reset-email" type="email" required class="auth-pill-input" placeholder="you@ironpulse.app" />
+          </div>
+          <button type="submit" class="auth-lime-submit w-full">
+            <span>Send Reset Link</span>
+          </button>
+        </form>
+
+        <p id="auth-feedback" class="text-xs text-center min-h-[14px] mt-1 font-medium"></p>
+
+        <!-- Divider -->
+        <div class="auth-divider">
+          <span>Or Launch Instant Sandbox</span>
+        </div>
+
+        <!-- Soft Pill Sandbox Buttons -->
+        <div class="grid grid-cols-2 gap-2" id="sandbox-role-buttons">
+          <button type="button" data-sandbox-role="ADMIN" class="auth-soft-pill-btn">
+            <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+            <span>Admin Demo</span>
+          </button>
+          <button type="button" data-sandbox-role="RECEPTIONIST" class="auth-soft-pill-btn">
+            <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+            <span>Receptionist</span>
+          </button>
+          <button type="button" data-sandbox-role="TRAINER" class="auth-soft-pill-btn">
+            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+            <span>Trainer Demo</span>
+          </button>
+          <button type="button" data-sandbox-role="MEMBER" class="auth-soft-pill-btn">
+            <span class="w-2 h-2 rounded-full bg-[#84CC16]"></span>
+            <span>Member Demo</span>
+          </button>
+        </div>
+
+        <p class="text-center text-[11px] text-gray-500 mt-2">
+          Don't have an account?
+          <button type="button" data-auth-tab="register" class="font-bold text-[#65A30D] hover:underline bg-transparent border-0 p-0 cursor-pointer">Sign Up</button>
+          <span class="mx-1 text-gray-300">•</span>
+          <button type="button" data-auth-tab="signin" class="font-semibold text-gray-600 hover:underline bg-transparent border-0 p-0 cursor-pointer">Sign In</button>
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       2. MAIN APPLICATION SHELL (Pixel-Faithful POS Layout)
+       ======================================================================= -->
+  <div id="app-shell" class="app-shell hidden">
+
+    <!-- Persistent Sandbox Mode Top Banner with Live Role Switcher -->
+    <div id="sandbox-banner" class="sandbox-banner hidden" role="region" aria-label="Sandbox Demo Controls">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="inline-flex items-center gap-1.5 font-bold text-[11px] tracking-wide uppercase text-white">
+          <span class="w-2 h-2 rounded-full bg-[#84CC16] animate-pulse"></span>
+          SANDBOX DEMO MODE
+        </span>
+        <span class="text-xs text-gray-300 hidden md:inline">• Local Memory Only (Resets on hard refresh) • Switch Role Anytime:</span>
+      </div>
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <div class="role-switcher-group" id="sandbox-role-switcher" role="group" aria-label="Switch demo role">
+          <button type="button" class="role-switch-btn" data-switch-role="ADMIN">Admin</button>
+          <button type="button" class="role-switch-btn" data-switch-role="RECEPTIONIST">Receptionist</button>
+          <button type="button" class="role-switch-btn" data-switch-role="TRAINER">Trainer</button>
+          <button type="button" class="role-switch-btn" data-switch-role="MEMBER">Member</button>
+        </div>
+        <button type="button" id="btn-exit-sandbox" class="text-xs font-semibold text-gray-600 hover:text-gray-900 px-2 py-1 rounded border border-gray-200 bg-white">
+          Exit
+        </button>
+      </div>
+    </div>
+
+    <!-- Modern App Layout: Collapsible Left Sidebar + Separate Right Header & Workspace -->
+    <div class="shell-body">
+      <!-- Mobile Backdrop -->
+      <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+      <!-- Left Navigation Sidebar (Full-Height, Smooth Show / Hide on Desktop & Drawer on Mobile) -->
+      <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+        <!-- Sidebar Brand Header -->
+        <div class="sidebar-brand-head">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="sidebar-logo-dot" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12M8 7v10M16 7v10M4 9v6M20 9v6"/></svg>
+            </div>
+            <span class="font-extrabold text-base tracking-tight text-gray-900 truncate">IronPulse <span class="text-[#65A30D]">OS</span></span>
+          </div>
+          <button type="button" id="btn-sidebar-close-mobile" class="icon-btn" title="Close Navigation (Esc)" aria-label="Close navigation">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Quick Action Button -->
+        <div class="sidebar-quick-wrap">
+          <button type="button" id="btn-sidebar-quick" class="sidebar-quick-btn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h6"/></svg>
+            <span class="nav-text">New Admission / QR Pass</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Role & Feature-Filtered Nav Sections -->
+        <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+        <!-- Sidebar Footer Status Strip -->
+        <div class="sidebar-footer">
+          <div class="footer-status-strip">
+            <span id="sidebar-tier-badge" class="tier-badge tier-badge--pro">PRO</span>
+            <span id="sidebar-mode-badge" class="mode-badge">Sandbox</span>
+          </div>
+          <div class="footer-user-row">
+            <div id="sidebar-user-avatar" class="avatar-circle">VR</div>
+            <div class="footer-user-meta nav-text">
+              <p id="sidebar-user-name" class="text-xs font-bold text-gray-900 truncate">Vikramaditya Rao</p>
+              <p id="sidebar-user-role" class="text-[11px] text-gray-500 truncate">ADMIN</p>
+            </div>
+            <button type="button" id="btn-logout" class="icon-btn ml-auto" title="Sign Out" aria-label="Sign Out">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Column: Separate Floating Modern Header + Scrollable Workspace -->
+      <div class="workspace-column">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button type="button" id="btn-rail-toggle" class="icon-btn" title="Open Navigation Menu (Ctrl+B)" aria-label="Open Navigation Menu">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+
+            <div class="topbar-brand">
+              <span class="font-extrabold text-base tracking-tight text-gray-900">IronPulse <span class="text-[#65A30D]">OS</span></span>
+            </div>
+
+            <div class="topbar-search">
+              <input id="global-search-input" type="search" placeholder="Search members, plans, machines..." aria-label="Global search" />
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <!-- Multi-Branch Switcher (feature-gated by multiBranch) -->
+            <div id="branch-switcher-wrap" class="hidden">
+              <select id="branch-switcher-select" class="branch-select" aria-label="Select Branch">
+                <option value="ALL">All Branches</option>
+              </select>
+            </div>
+
+            <!-- PWA Install App Button -->
+            <button type="button" id="btn-pwa-install" class="btn-secondary hidden text-xs py-1.5 px-2.5" title="Install IronPulse OS App">
+              Install App
+            </button>
+
+            <!-- Browser Notification Permission Toggle -->
+            <button type="button" id="btn-enable-notifs" class="icon-btn" title="Enable Browser Alerts" aria-label="Enable Browser Alerts">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </button>
+
+            <!-- Refresh / Sync Icon Button -->
+            <button type="button" id="btn-refresh-view" class="icon-btn" title="Refresh active view" aria-label="Refresh">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            </button>
+
+            <!-- Connection / Sync Status Indicator -->
+            <div id="connection-indicator" class="conn-pill" title="Firestore & Network Status">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+              <span id="connection-label" class="hidden sm:inline text-xs font-semibold">Sandbox</span>
+            </div>
+
+            <!-- Prominent Top-Right Orange Primary CTA -->
+            <button type="button" id="btn-topbar-cta" class="btn-primary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              <span id="topbar-cta-label">New Admission / QR</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Main View Workspace -->
+        <main id="main-workspace" class="main-workspace" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <!-- Mobile Bottom Nav (Member / Floor Quick Bar) -->
+    <nav id="mobile-bottom-nav" class="mobile-bottom-nav lg:hidden" aria-label="Mobile quick navigation"></nav>
+  </div>
+
+  <!-- =======================================================================
+       3. REUSABLE MODAL DIALOG & TOAST STACK
+       ======================================================================= -->
+  <dialog id="app-modal" class="app-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-title" class="text-base font-bold text-gray-900">Modal</h3>
+          <p id="modal-subtitle" class="text-xs text-gray-500"></p>
+        </div>
+        <button type="button" id="btn-modal-close" class="icon-btn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </dialog>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- =======================================================================
+       4. DEDICATED PRINT TEMPLATES (@media print only)
+       ======================================================================= -->
+  <section id="print-fee-receipt" class="print-sheet" aria-hidden="true"></section>
+  <section id="print-member-pass" class="print-sheet" aria-hidden="true"></section>
+  <section id="print-equipment-qr" class="print-sheet" aria-hidden="true"></section>
+  <section id="print-shift-handover" class="print-sheet" aria-hidden="true"></section>
+
+  <!-- Entry ES Module -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

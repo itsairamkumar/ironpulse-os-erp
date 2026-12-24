@@ -1,0 +1,24 @@
+# Environment & local secret files
+.env
+.env.*
+!.env.example
+
+# Local Firebase credentials & service accounts (never commit)
+firebase/firebase-config.local.js
+firebase/serviceAccountKey.json
+*firebase-adminsdk*.json
+*.pem
+*.key
+
+# Firebase CLI & emulator artifacts
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/

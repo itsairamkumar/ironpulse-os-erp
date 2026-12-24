@@ -1,0 +1,43 @@
+{
+  "name": "IronPulse OS: Cloud Gym Operating System",
+  "short_name": "IronPulse OS",
+  "description": "Feature-toggleable modular Cloud Gym Operating System powered by Firebase Auth & Cloud Firestore.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F5F7FA",
+  "theme_color": "#65A30D",
+  "categories": ["business", "fitness", "productivity"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230F172A'/%3E%3Cpath d='M48 96h96M68 68v56M124 68v56M52 78v36M140 78v36' stroke='%23F97316' stroke-width='14' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%230F172A'/%3E%3Cpath d='M124 256h264M180 180v152M332 180v152M138 206v100M374 206v100' stroke='%23F97316' stroke-width='36' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "QR Check-In Desk",
+      "short_name": "Attendance",
+      "url": "./index.html#attendance"
+    },
+    {
+      "name": "Supplement & Tab POS",
+      "short_name": "Tab POS",
+      "url": "./index.html#shop"
+    },
+    {
+      "name": "Floor Companion Mode",
+      "short_name": "Floor Mode",
+      "url": "./index.html#floor-mode"
+    }
+  ]
+}
